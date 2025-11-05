@@ -30,9 +30,9 @@ const WeatherDashboard = ({ city, weather, onClose, isLoading }: WeatherDashboar
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.9, y: 20 }}
         transition={{ duration: 0.4, ease: "easeOut" }}
-        className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-md mx-4"
+        className="fixed inset-0 z-50 grid place-items-center"
       >
-        <div className="glass-panel rounded-3xl p-8 glow-border animate-slide-up">
+        <div className="glass-panel w-full max-w-sm mx-4 rounded-2xl p-6 glow-border animate-slide-up shadow-xl ring-1 ring-white/10 backdrop-blur-md bg-white/5">
           {/* Header */}
           <div className="flex justify-between items-start mb-6">
             <div>
@@ -52,8 +52,8 @@ const WeatherDashboard = ({ city, weather, onClose, isLoading }: WeatherDashboar
           {weather ? (
             <>
               {/* Main temperature */}
-              <div className="text-center mb-8">
-                <div className="text-7xl font-bold glow-text mb-2">
+              <div className="text-center mb-6">
+                <div className="text-6xl md:text-7xl font-bold glow-text mb-2">
                   {Math.round(weather.temp)}°
                 </div>
                 <div className="flex items-center justify-center gap-2 text-lg capitalize">

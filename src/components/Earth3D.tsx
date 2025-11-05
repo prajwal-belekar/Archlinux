@@ -1,4 +1,4 @@
-import { useRef, useMemo, useState } from "react";
+import { useRef, useState } from "react";
 import { useFrame, useLoader } from "@react-three/fiber";
 import { Sphere, Stars } from "@react-three/drei";
 import * as THREE from "three";
@@ -56,26 +56,6 @@ const Earth3D = ({ cities, onCityClick }: Earth3DProps) => {
       atmosphereRef.current.rotation.y += 0.0002;
     }
   });
-
-  // Convert lat/lon to 3D sphere coordinates
-  const latLonToVector3 = (lat: number, lon: number, radius: number) => {
-    const phi = (90 - lat) * (Math.PI / 180);
-    const theta = (lon + 180) * (Math.PI / 180);
-
-    const x = -(radius * Math.sin(phi) * Math.cos(theta));
-    const z = radius * Math.sin(phi) * Math.sin(theta);
-    const y = radius * Math.cos(phi);
-
-    return new THREE.Vector3(x, y, z);
-  };
-
-  // City markers with enhanced visuals
-  const cityMarkers = useMemo(() => {
-    return cities.map((city) => {
-      const position = latLonToVector3(city.lat, city.lon, 2.08);
-      return { city, position };
-    });
-  }, [cities]);
 
   return (
     <group>
@@ -151,28 +131,6 @@ const Earth3D = ({ cities, onCityClick }: Earth3DProps) => {
           blending={THREE.AdditiveBlending}
         />
       </Sphere>
-
-      {/* City markers - simple dots without glow */}
-      {cityMarkers.map(({ city, position }) => (
-        <mesh
-          key={`${city.name}-${city.country}`}
-          position={position}
-          onClick={(e) => {
-            e.stopPropagation();
-            onCityClick(city);
-          }}
-          onPointerEnter={(e) => {
-            e.stopPropagation();
-            document.body.style.cursor = 'pointer';
-          }}
-          onPointerLeave={() => {
-            document.body.style.cursor = 'default';
-          }}
-        >
-          <sphereGeometry args={[0.015, 8, 8]} />
-          <meshBasicMaterial color="#ff4444" />
-        </mesh>
-      ))}
 
       {/* Enhanced lighting setup */}
       <ambientLight intensity={0.4} />

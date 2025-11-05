@@ -72,7 +72,7 @@ const Index = () => {
               <Globe className="w-8 h-8 text-primary" />
             </div>
             <div>
-              <h1 className="text-3xl font-bold glow-text">LuxWeather</h1>
+              <h1 className="text-3xl font-bold glow-text">CloudMate_Prajwal</h1>
               <p className="text-sm text-muted-foreground">Global Weather in 3D</p>
             </div>
           </div>
